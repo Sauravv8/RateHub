@@ -9,9 +9,9 @@ import {
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class AdminCreateStoreDto {
-  @ApiProperty({ minLength: 20, maxLength: 60 })
+  @ApiProperty({ minLength: 5, maxLength: 60 })
   @IsString()
-  @MinLength(20, { message: 'Store name must be at least 20 characters' })
+  @MinLength(5, { message: 'Store name must be at least 5 characters' })
   @MaxLength(60, { message: 'Store name must be at most 60 characters' })
   name: string;
 
@@ -33,10 +33,10 @@ export class AdminCreateStoreDto {
 }
 
 export class AdminUpdateStoreDto {
-  @ApiPropertyOptional({ minLength: 20, maxLength: 60 })
+  @ApiPropertyOptional({ minLength: 5, maxLength: 60 })
   @IsOptional()
   @IsString()
-  @MinLength(20)
+  @MinLength(5)
   @MaxLength(60)
   name?: string;
 

@@ -4,7 +4,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 export class RegisterDto {
   @ApiProperty({ minLength: 20, maxLength: 60 })
   @IsString()
-  @MinLength(20, { message: 'Name must be at least 20 characters' })
+  @MinLength(5, { message: 'Name must be at least 5 characters' })
   @MaxLength(60, { message: 'Name must be at most 60 characters' })
   name: string;
 

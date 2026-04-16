@@ -18,7 +18,7 @@ export default function AdminCreateUserPage() {
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (form.name.length < 20) e.name = 'Name must be at least 20 characters';
+    if (form.name.length < 5) e.name = 'Name must be at least 5 characters';
     if (form.name.length > 60) e.name = 'Name must be at most 60 characters';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Invalid email';
     if (!/^(?=.*[A-Z])(?=.*[!@#$%^&*]).{8,16}$/.test(form.password))
@@ -55,8 +55,8 @@ export default function AdminCreateUserPage() {
         <div className="card">
           <form id="create-user-form" onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="cu-name" className="label">Full Name <span className="text-slate-500 text-xs">(20–60 chars)</span></label>
-              <input id="cu-name" type="text" {...f('name')} className="input" placeholder="Full name, at least 20 characters" required />
+              <label htmlFor="cu-name" className="label">Full Name <span className="text-slate-500 text-xs">(5–60 chars)</span></label>
+              <input id="cu-name" type="text" {...f('name')} className="input" placeholder="Full name, at least 5 characters" required />
               {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
             </div>
             <div>

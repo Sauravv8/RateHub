@@ -28,9 +28,13 @@ async function seed() {
   const ratingRepo = AppDataSource.getRepository(Rating);
 
   // Clear existing data (ratings first due to FK)
-  await ratingRepo.delete({});
-  await storeRepo.delete({});
-  await userRepo.delete({});
+  try {
+    await AppDataSource.query('TRUNCATE TABLE rating CASCADE;');
+    await AppDataSource.query('TRUNCATE TABLE store CASCADE;');
+    await AppDataSource.query('TRUNCATE TABLE "user" CASCADE;');
+  } catch (err) {
+    // Ignore errors if tables don't exist yet
+  }
 
   // ── Users ──────────────────────────────────────────────────────────────
   const hash = (pw: string) => bcrypt.hash(pw, 10);

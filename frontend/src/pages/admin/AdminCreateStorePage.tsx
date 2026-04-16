@@ -19,7 +19,7 @@ export default function AdminCreateStorePage() {
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (form.name.length < 20) e.name = 'Store name must be at least 20 characters';
+    if (form.name.length < 5) e.name = 'Store name must be at least 5 characters';
     if (form.name.length > 60) e.name = 'Store name must be at most 60 characters';
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = 'Invalid email';
     if (form.address && form.address.length > 400) e.address = 'Max 400 characters';
@@ -54,8 +54,8 @@ export default function AdminCreateStorePage() {
         <div className="card">
           <form id="create-store-form" onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="cs-name" className="label">Store Name <span className="text-slate-500 text-xs">(20–60 chars)</span></label>
-              <input id="cs-name" type="text" {...f('name')} className="input" placeholder="Store name, at least 20 characters" required />
+              <label htmlFor="cs-name" className="label">Store Name <span className="text-slate-500 text-xs">(5–60 chars)</span></label>
+              <input id="cs-name" type="text" {...f('name')} className="input" placeholder="Store name, at least 5 characters" required />
               {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
             </div>
             <div>
