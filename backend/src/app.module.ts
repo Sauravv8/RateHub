@@ -18,8 +18,9 @@ import { AdminModule } from './admin/admin.module';
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
-        host: config.get<string>('DB_HOST', 'localhost'),
-        port: config.get<number>('DB_PORT', 5432),
+        url: config.get<string>('DATABASE_URL'),
+        host: config.get<string>('DB_HOST', '127.0.0.1'),
+        port: config.get<number>('DB_PORT', 5433),
         username: config.get<string>('DB_USER', 'storerater'),
         password: config.get<string>('DB_PASSWORD', 'storerater_pass'),
         database: config.get<string>('DB_NAME', 'storerater'),
